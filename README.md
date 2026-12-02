@@ -16,13 +16,16 @@ A booking application for a service hub in Cairo. Customers discover services an
 - `frontend/` React application
 - `backend/` Express API and database code
 - `vercel.json` Vercel Services routing configuration
-- `backend/sql/` custom-login migration
+- `backend/sql/000_initial_schema.sql` foundational database schema
+- `backend/sql/001_custom_login_and_page_fields.sql` custom-login and page fields
+- `backend/sql/002_backend_role_policies.sql` restricted backend role and RLS policies
 
 ## Setup
-1. Run the SQL migration in `backend/sql/001_custom_login_and_page_fields.sql` only if you have not already applied the equivalent update.
-2. Copy `backend/.env.example` to `backend/.env`.
-3. Add your Supabase PostgreSQL connection string and a random JWT secret (at least 64 characters) to `backend/.env`.
-4. From the root run `npm install`, then `npm run dev`.
+1. On a fresh Supabase project, run the SQL files in order: `000_initial_schema.sql`, `001_custom_login_and_page_fields.sql`, then `002_backend_role_policies.sql`.
+2. Set a strong password for the `khidma_backend` database role in Supabase SQL Editor.
+3. Copy `backend/.env.example` to `backend/.env`.
+4. Add the Supabase Transaction Pooler URL for `khidma_backend` as `DATABASE_URL` and a random JWT secret (at least 64 characters) to `backend/.env`.
+5. From the root run `npm install`, then `npm run dev`.
 
 To provision the first admin, set `ADMIN_NAME`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` temporarily in `backend/.env` (use a unique password of at least 14 characters), then run `npm run create-admin --workspace backend`. Remove `ADMIN_PASSWORD` from the local environment file after the account is created. Existing accounts are never promoted by this script.
 5. Frontend: http://localhost:5173 — API: http://localhost:5000/api/health
