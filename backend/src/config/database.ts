@@ -18,11 +18,10 @@ const databaseHost = process.env.DATABASE_HOST || databaseUrl.hostname;
 const configuredUser = decodeURIComponent(databaseUrl.username);
 
 // Supabase shared poolers require the database role qualified with the project ref.
-// For this project, the expected format is: khidma_backend.xywillevreriwzofvdrz
 const projectRef = "xywillevreriwzofvdrz";
-const projectSuffix = `.\u{0000}`;
+const projectSuffix = "." + projectRef;
 const poolerUser = databaseHost.endsWith(".pooler.supabase.com")
-  ? (configuredUser.endsWith(`.\u{0000}`) ? configuredUser : `${configuredUser}.${projectRef}`)
+  ? (configuredUser.endsWith(projectSuffix) ? configuredUser : configuredUser + projectSuffix)
   : configuredUser;
 
 export const pool = new Pool({
