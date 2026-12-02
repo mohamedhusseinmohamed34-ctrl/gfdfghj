@@ -12,7 +12,7 @@ export const pool = new Pool({
   max: 3,
   idleTimeoutMillis: 30000,
   connectionTimeoutMillis: 10000,
-  ssl: { rejectUnauthorized: true }
+  ssl: {\n    ca: process.env.SUPABASE_CA_CERT?.replace(/\\\\n/g, "\\n"),\n    rejectUnauthorized: true\n  }
 });
 
 pool.on("error", (error) => {
