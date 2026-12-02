@@ -7,19 +7,7 @@
     },
     "frontend": {
       "root": "frontend",
-      "framework": "vite",
-      "routes": [
-        {
-          "src": "/(?!assets/)(?!.*\\.[^/]+$).*",
-          "transforms": [
-            {
-              "type": "request.path",
-              "op": "set",
-              "args": "/index.html"
-            }
-          ]
-        }
-      ]
+      "framework": "vite"
     }
   },
   "rewrites": [
@@ -31,9 +19,7 @@
     },
     {
       "source": "/(.*)",
-      "destination": {
-        "service": "frontend"
-      }
+      "destination": "/index.html"
     }
   ]
 }
