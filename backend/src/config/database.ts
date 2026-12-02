@@ -8,7 +8,7 @@ if (!process.env.DATABASE_URL) {
 }
 
 const databaseUrl = new URL(process.env.DATABASE_URL);
-const databaseName = decodeURIComponent(databaseUrl.pathname.replace(/^\\//, "") || "postgres");
+const databaseName = decodeURIComponent(databaseUrl.pathname.slice(1) || "postgres");
 
 if (!databaseUrl.username || !databaseUrl.password || !databaseName) {
   throw new Error("DATABASE_URL must include a username, password, and database name.");
